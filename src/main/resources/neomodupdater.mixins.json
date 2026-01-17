@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "org.eu.hanana.reimu.mc.updater.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MixinNeoForgeMod",
+    "MixinNonUpdateSecurityManager"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "MixinModListScreen",
+    "MixinModListWidget"
+  ]
+}

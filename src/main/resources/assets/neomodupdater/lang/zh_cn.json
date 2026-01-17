@@ -1,0 +1,9 @@
+{
+  "mod.neoupdater.name": "模组更新检测器增强版",
+  "btn.nuc.modupdates": "模组更新列表",
+  "btn.nuc.modupdates.tip": "%d个模组需要更新",
+  "btn.nuc.check_now": "重新检测更新",
+  "toast.nuc.running": "另一个检测器正在运行!",
+  "neomodupdater.configuration.title" : "模组更新检测器增强版配置文件",
+  "toast.nuc.no_running": "没有进行中的更新!"
+}

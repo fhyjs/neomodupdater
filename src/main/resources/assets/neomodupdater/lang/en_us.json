@@ -1,0 +1,9 @@
+{
+  "mod.neoupdater.name": "Neo Mod updater",
+  "btn.nuc.modupdates": "Mod Update List",
+  "btn.nuc.modupdates.tip": "%d mods was out of date",
+  "btn.nuc.check_now": "recheck mods updates",
+  "toast.nuc.running": "A checker was already running!",
+  "toast.nuc.no_running": "No updater is running!",
+  "neomodupdater.configuration.title" : "The neoupdater Configure"
+}
