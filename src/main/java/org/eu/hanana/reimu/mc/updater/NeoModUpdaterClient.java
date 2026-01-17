@@ -1,5 +1,6 @@
 package org.eu.hanana.reimu.mc.updater;
 
+import com.terraformersmc.mod_menu.gui.widget.ModListWidget;
 import lombok.SneakyThrows;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;

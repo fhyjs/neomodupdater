@@ -22,7 +22,7 @@ license="${mod_license}"
 
 # The modid of the mod
 modId="${mod_id}" #mandatory
-
+issueTrackerURL="https://github.com/fhyjs/neomodupdater/issues"
 # The version number of the mod
 version="${mod_version}" #mandatory
 

@@ -7,6 +7,7 @@ import net.neoforged.fml.VersionChecker;
 import net.neoforged.neoforge.client.gui.widget.ModListWidget;
 import net.neoforged.neoforge.internal.versions.neoforge.NeoForgeVersion;
 import org.eu.hanana.reimu.mc.updater.NeoModUpdater;
+import org.eu.hanana.reimu.mc.updater.core.uitl.ClientUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,8 +15,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(ModListWidget.ModEntry.class)
 public class MixinModListWidget {
-    @Unique
-    private static final ResourceLocation VERSION_CHECK_ICONS = ResourceLocation.fromNamespaceAndPath(NeoModUpdater.MODID, "textures/gui/version_check_icons.png");
     @Redirect(
             method = "render",
             at = @At(
@@ -24,15 +23,7 @@ public class MixinModListWidget {
             )
     )
     public void preInitOnStartVersionCheck(GuiGraphics guiGraphics, ResourceLocation atlasLocation, int x, int y, float uOffset, float vOffset, int width, int height, int textureWidth, int textureHeight, @Local(name = "vercheck") VersionChecker.CheckResult vercheck ) {
-        if (vercheck.status()== VersionChecker.Status.PENDING) {
-            guiGraphics.setColor(1.0F, 1.0F, 0.6F, 1.0F); // 黄色，带一点亮度
-        }else if (vercheck.status()== VersionChecker.Status.OUTDATED) {
-            guiGraphics.setColor(0.6F, 1.0F, 0.6F, 1.0F); // G
-        }if (vercheck.status()== VersionChecker.Status.FAILED) {
-            guiGraphics.setColor(1F, 0.6F, 0.6F, 1.0F); // R
-        }
-        guiGraphics.blit(VERSION_CHECK_ICONS, x-9,y,24,((System.currentTimeMillis() / 800 & 1) == 1) ? 8 : 0,width,height,textureWidth,textureHeight);
-        guiGraphics.setColor(1,1,1,1);
+        ClientUtil.renderUpdateStatusIcon(guiGraphics, x, y, width, height, textureWidth, textureHeight, vercheck);
     }
     @Redirect(
             method = "render",
